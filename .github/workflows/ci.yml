@@ -37,3 +37,11 @@ jobs:
           docker run -d --name mon-api -p 8080:8080 --user 123456:0 mon-api:${{ github.sha }}
           sleep 3
           curl --fail http://localhost:8080/health
+      - name: Scan de vulnerabilites (Trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: mon-api:${{ github.sha }}
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 1
