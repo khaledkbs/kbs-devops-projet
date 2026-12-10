@@ -7,6 +7,8 @@ RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
+LABEL org.opencontainers.image.source="https://github.com/khaledkbs/kbs-devops-projet"
+
 WORKDIR /app
 
 COPY app/requirements.txt .
@@ -19,3 +21,4 @@ USER 1001
 
 EXPOSE 8080
 CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "app:app"]
+
